@@ -1,0 +1,46 @@
+name: Open Pull Request
+
+on:
+  workflow_call:
+    secrets:
+      app_secret_key:
+        required: true
+      app_id:
+        required: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: generate-token
+        with:
+          client-id: ${{ secrets.app_id }}
+          private-key: ${{ secrets.app_secret_key }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Checkout Parent Repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          repository: ryderbelserion/ryderbelserion
+          sparse-checkout: .github/build_finished.md
+          path: ryderbelserion
+
+      - name: Render template
+        id: template
+        uses: chuhlomin/render-template@v1.4
+        with:
+          template: ryderbelserion/.github/request_opened.md
+          vars:
+            |
+            user: ${{ github.event.pull_request.user.login }}
+            project: ${{ github.event.repository.name }}
+
+      - uses: peter-evans/create-or-update-comment@v5
+        with:
+          token: ${{ steps.generate-token.outputs.token }}
+          issue-number: ${{ github.event.pull_request.number }}
+          body: ${{ steps.template.outputs.result }}

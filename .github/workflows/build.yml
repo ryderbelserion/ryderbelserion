@@ -22,7 +22,7 @@ on:
         required: true
       hangar_token:
         required: true
-        
+
 env:
   GIT_PREVIOUS_SUCCESSFUL_COMMIT: ${{ github.event.before }}
   version_status: ${{ inputs.status }}
@@ -34,6 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           ref: ${{ inputs.branch }}
 
       - uses: actions/setup-java@v5

@@ -5,6 +5,11 @@ on:
     secrets:
       modrinth_token:
         required: true
+      hangar_token:
+        required: true
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -12,6 +17,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -24,3 +32,8 @@ jobs:
         run: gradle modrinthSyncBody --stacktrace
         env:
           MODRINTH_TOKEN: ${{ secrets.modrinth_token }}
+
+      - name: Update Hangar Description
+        run: gradle syncPluginPublicationMainResourcePagePageToHangar --stacktrace
+        env:
+          HANGAR_KEY: ${{ secrets.hangar_token }}
