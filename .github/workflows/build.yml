@@ -8,12 +8,17 @@ on:
         type: string
         default: "release"
       branch:
-        required: true
+        required: false
         type: string
+        default: "main"
       platforms:
         required: false
         type: string
         default: "modrinth,hangar"
+      webhook_toggle:
+        required: false
+        type: boolean
+        default: true
 
     secrets:
       webhook:
@@ -24,8 +29,11 @@ on:
         required: true
 
 env:
-  GIT_PREVIOUS_SUCCESSFUL_COMMIT: ${{ github.event.before }}
+  is_webhook_enabled: ${{ inputs.webhook_toggle }}
+  previous_commit: ${{ github.event.before }}
   version_status: ${{ inputs.status }}
+  commit_msg: ${{ github.event.head_commit.message }}
+  commit_id: ${{ github.sha }}
 
 jobs:
   build:
@@ -34,12 +42,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 2
           persist-credentials: false
           ref: ${{ inputs.branch }}
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
-          distribution: temurin
+          distribution: corretto
           java-version: 25
 
       - name: Setup Gradle
