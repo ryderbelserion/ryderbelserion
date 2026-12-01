@@ -25,15 +25,15 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-          repository: ryderbelserion/ryderbelserion
-          sparse-checkout: .github/build_finished.md
-          path: ryderbelserion
+          repository: ryderbelserion/.github
+          sparse-checkout: .github/request_opened.md
+          path: .github
 
       - name: Render template
         id: template
         uses: chuhlomin/render-template@v1.4
         with:
-          template: ryderbelserion/.github/request_opened.md
+          template: .github/.github/request_opened.md
           vars:
             |
             user: ${{ github.event.pull_request.user.login }}

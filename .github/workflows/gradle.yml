@@ -19,7 +19,7 @@ jobs:
   gradle:
     runs-on: ubuntu-latest
 
-    if: github.repository_owner == 'Crazy-Crew' && github.event_name != 'pull_request'
+    if: github.repository_owner == 'ryderbelserion' && github.event_name != 'pull_request'
 
     steps:
       - uses: actions/create-github-app-token@v3
