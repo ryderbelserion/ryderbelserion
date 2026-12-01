@@ -7,16 +7,21 @@ on:
         required: false
         type: string
         default: "release"
-      branch:
-        required: true
-        type: string
+      webhook_toggle:
+        required: false
+        type: boolean
+        default: true
 
     secrets:
       webhook:
         required: true
 
-permissions:
-  contents: write
+env:
+  is_webhook_enabled: ${{ inputs.webhook_toggle }}
+  previous_commit: ${{ github.event.before }}
+  version_status: ${{ inputs.status }}
+  commit_msg: ${{ github.event.head_commit.message }}
+  commit_id: ${{ github.sha }}
 
 jobs:
   build:
@@ -25,10 +30,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 2
           persist-credentials: false
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
-          distribution: temurin
+          distribution: corretto
           java-version: 25
 
       - name: Setup Gradle
@@ -39,4 +45,9 @@ jobs:
         run: gradle release-build --stacktrace
         env:
           BUILD_WEBHOOK: ${{ secrets.webhook }}
-          version_status: ${{ inputs.status }}
+
+      - name: Build Failure
+        if: failure()
+        run: gradle failed-build --stacktrace
+        env:
+          BUILD_WEBHOOK: ${{ secrets.webhook }}
