@@ -1,26 +1,21 @@
 name: Shared Debug Build
 
 on:
+  workflow_dispatch:
   workflow_call:
-
-permissions:
-  contents: write
+    inputs:
+      status:
+        required: false
+        type: string
+        default: "release"
+      branch:
+        required: false
+        type: string
+        default: "main"
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 25
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-
-      - name: Build
-        run: gradle build --stacktrace
+    uses: ./.github/workflows/build.yml
+    with:
+      status: ${{ inputs.status }}
+      branch: ${{ inputs.branch }}
