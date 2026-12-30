@@ -1,3 +1,5 @@
-<p align="center">
-  <img src="https://github.com/ryderbelserion/ryderbelserion/assets/52214219/4f1ceff1-500b-4430-9d72-33a44abded36" alt="ME AND THE BOYS AT 2AM LOOKING FOR BEANS">
-</p>
+<div align="center">
+  <img width="25%" alt="beidou" src="https://github.com/user-attachments/assets/3cc209a3-92bd-4055-b096-83e0462548a7"/>
+
+  ##### Life is low resolution.
+</div>
